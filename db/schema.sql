@@ -1,6 +1,6 @@
 DROP TABLE IF EXISTS orders_products;
-DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
@@ -11,16 +11,17 @@ CREATE TABLE users (
 
 CREATE TABLE products (
     id SERIAL PRIMARY KEY,
-    title TEXT NOT NULL,
+    name TEXT NOT NULL,
     description TEXT NOT NULL,
     price DECIMAL NOT NULL
 );
 
 CREATE TABLE orders (
     id SERIAL PRIMARY KEY,
-    date DATE NOT NULL,
+    is_cart BOOLEAN NOT NULL DEFAULT true,
+    date DATE,
     note TEXT,
-    user_id INTEGER NOT NULL REFERENCES users(id)
+    user_id INTEGER REFERENCES users(id) NOT NULL
 );
 
 CREATE TABLE orders_products (
