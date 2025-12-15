@@ -3,6 +3,16 @@ const app = express.Router();
 import { authenticate } from "../db/auth.js";
 import { isLoggedIn } from "../middleware/auth.js";
 
+//register new user
+app.post("/register", async (req, next) => {
+  try {
+    const user = await createUser(req.body);
+  } catch (error) {
+    next(error);
+  }
+});
+
+//login user
 app.post("/login", async (req, res) => {
   try {
     const token = await authenticate(req.body);
@@ -12,6 +22,7 @@ app.post("/login", async (req, res) => {
   }
 });
 
+//logged in user
 app.get("/me", isLoggedIn, async (req, res) => {
   res.send(req.user);
 });

@@ -1,5 +1,6 @@
 import client from "./client.js";
 
+//fetch all orders//
 export const fetchOrders = async (userId) => {
   const SQL = `
     SELECT *
@@ -19,6 +20,17 @@ export const fetchOrders = async (userId) => {
     response = await client.query(SQL, [userId]);
   }
   return response.rows;
+};
+
+//fetch single order by ID//
+export const fetchOrdersById = async (orderId, userId) => {
+  const SQL = `
+    SELECT *
+    FROM orders
+    WHERE id = $1 AND user_id = $2
+    `;
+  const response = await client.query(SQL, [order.is_cart, order.id]);
+  return response.rows[0];
 };
 
 export const updateOrder = async (order) => {
