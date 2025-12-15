@@ -1,0 +1,33 @@
+import client from "./client.js";
+
+export const fetchOrders = async (userId) => {
+  const SQL = `
+    SELECT *
+    FROM orders
+    WHERE user_id = $1
+    `;
+  let response = await client.query(SQL, [userId]);
+  const cart = response.rows.find((order) => {
+    return order.is_cart;
+  });
+  if (!cart) {
+    const CREATECART = `
+    INSERT INTO orders(is_cart, user_id)
+    VALUES (true, $1)
+    `;
+    await client.query(CREATECART, [userId]);
+    response = await client.query(SQL, [userId]);
+  }
+  return response.rows;
+};
+
+export const updateOrder = async (order) => {
+  const SQL = `
+    UPDATE orders
+    SET is_cart = $1
+    WHERE id = $2
+    RETURNING *
+    `;
+  const response = await client.query(SQL, [order.is_cart, order.id]);
+  return response.rows[0];
+};
